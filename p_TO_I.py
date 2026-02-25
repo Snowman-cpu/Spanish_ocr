@@ -1,14 +1,18 @@
-# import module
 from pdf2image import convert_from_path
+from PIL import Image
 
+# Disable decompression bomb warning
+Image.MAX_IMAGE_PIXELS = None
 
-# Store Pdf with convert_from_path function
+pdf_path = r'E:\GSOC\Handwriting_pdf\AHPG-GPAH 1&#x3a;1716,A.35 – 1744.pdf'
+
 images = convert_from_path(
-    'sample.pdf',
-    500,
+    pdf_path,
+    dpi=500,   
     poppler_path=r'C:\Program Files\poppler-25.12.0\Library\bin'
 )
 
-for i in range(len(images)):
-    # Save pages as images in the pdf
-    images[i].save('page' + str(i) + '.jpg', 'JPEG')
+for i, img in enumerate(images):
+    img.save(f'page_{i+1}.jpg', 'JPEG')
+
+print("Done!")
